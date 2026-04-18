@@ -26,6 +26,7 @@
         <li><a href="#about" class="nav__link" data-nav="about">About</a></li>
         <li><a href="#skills" class="nav__link" data-nav="skills">Skills</a></li>
         <li><a href="#projects" class="nav__link" data-nav="projects">Projects</a></li>
+        <li><a href="#weather" class="nav__link" data-nav="weather">Weather</a></li>
         <li><a href="#contact" class="nav__link" data-nav="contact">Contact</a></li>
       </ul>
       <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
@@ -298,6 +299,121 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEATHER -->
+  <section id="weather" class="weather-section section">
+    <div class="container">
+      <h2 class="section__title reveal">KFUPM Campus Weather</h2>
+      <p class="section__subtitle reveal">Live conditions at King Fahd University of Petroleum &amp; Minerals, Dhahran — Eastern Province, KSA</p>
+
+      <!-- Weather widget card -->
+      <div class="weather-widget reveal" id="weather-widget">
+
+        <!-- Loading state -->
+        <div class="weather-loading" id="weather-loading">
+          <div class="weather-spinner"></div>
+          <p>Fetching live weather data…</p>
+        </div>
+
+        <!-- Error state -->
+        <div class="weather-error" id="weather-error" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p id="weather-error-msg">Unable to load weather data. Please try again later.</p>
+          <button class="btn btn--outline btn--small" id="weather-retry">Retry</button>
+        </div>
+
+        <!-- Current weather -->
+        <div class="weather-data" id="weather-data" style="display:none;">
+
+          <!-- Top bar: location + date -->
+          <div class="weather-header">
+            <div class="weather-location">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>KFUPM, Dhahran, KSA</span>
+            </div>
+            <div class="weather-date" id="weather-current-date">—</div>
+          </div>
+
+          <!-- Main current block -->
+          <div class="weather-current">
+            <div class="weather-icon-temp">
+              <div class="weather-icon-wrap" id="weather-icon">☀️</div>
+              <div class="weather-temp-block">
+                <span class="weather-temp" id="weather-temp">—</span>
+                <span class="weather-desc" id="weather-desc">—</span>
+              </div>
+            </div>
+
+            <!-- Details row -->
+            <div class="weather-details">
+              <div class="weather-detail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"/>
+                </svg>
+                <span class="weather-detail-label">Feels Like</span>
+                <span class="weather-detail-value" id="weather-feels">—</span>
+              </div>
+              <div class="weather-detail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a10 10 0 000 20"/><path d="M12 2a10 10 0 010 20"/>
+                  <path d="M2 12h20"/><path d="M12 2c2.76 3.63 4 7.27 4 10s-1.24 6.37-4 10"/>
+                  <path d="M12 2C9.24 5.63 8 9.27 8 12s1.24 6.37 4 10"/>
+                </svg>
+                <span class="weather-detail-label">Humidity</span>
+                <span class="weather-detail-value" id="weather-humidity">—</span>
+              </div>
+              <div class="weather-detail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>
+                </svg>
+                <span class="weather-detail-label">Wind</span>
+                <span class="weather-detail-value" id="weather-wind">—</span>
+              </div>
+              <div class="weather-detail">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="weather-detail-label">UV Index</span>
+                <span class="weather-detail-value" id="weather-uv">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="weather-divider">
+            <span>Tomorrow's Forecast</span>
+          </div>
+
+          <!-- Tomorrow forecast -->
+          <div class="weather-forecast">
+            <div class="weather-forecast-date" id="weather-tomorrow-date">—</div>
+            <div class="weather-forecast-row">
+              <div class="forecast-icon" id="weather-forecast-icon">🌤️</div>
+              <div class="forecast-desc" id="weather-forecast-desc">—</div>
+              <div class="forecast-temps">
+                <span class="forecast-high" id="weather-forecast-high">—</span>
+                <span class="forecast-sep">/</span>
+                <span class="forecast-low" id="weather-forecast-low">—</span>
+              </div>
+              <div class="forecast-rain" id="weather-forecast-rain">—</div>
+            </div>
+          </div>
+
+          <!-- Last updated -->
+          <div class="weather-updated">Updated: <span id="weather-updated-time">—</span></div>
+
+        </div>
       </div>
     </div>
   </section>

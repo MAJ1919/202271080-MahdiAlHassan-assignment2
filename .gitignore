@@ -22,3 +22,6 @@ build/
 # Environment
 .env
 .env.local
+
+# Skills assets (local only, excluded from repo)
+skills/ui-ux-pro-max/
